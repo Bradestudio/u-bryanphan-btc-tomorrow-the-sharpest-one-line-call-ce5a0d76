@@ -16,15 +16,18 @@ Call basis (checked 10 Dec 2026, ~08:10 WIB):
 """
 import os
 
-ENTRY = (
-    "Bitcoin closes tomorrow at $52,000 as $632 million of spot ETF "
-    "inflows over two days extend the post-Fed-hike rebound past $50,000."
-)
+PRICE = "$52,000"
+FLOW = "$632 million of spot ETF inflows over two days"
+DIRECTION = "extend the post-Fed-hike rebound past $50,000"
+
+ENTRY = "Bitcoin closes tomorrow at %s as %s %s." % (PRICE, FLOW, DIRECTION)
 
 
 def main():
     assert 1 <= len(ENTRY) <= 160, "entry length %d out of range" % len(ENTRY)
     assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "must be one sentence"
+    assert "  " not in ENTRY, "no double spaces in one-line call"
+    assert ENTRY.startswith("Bitcoin closes tomorrow at $52,000"), "price call first"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
